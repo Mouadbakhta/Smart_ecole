@@ -8,8 +8,10 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.*;
 @Service
 public class AcademicService {
- private final StudentRepository students; private final CourseRepository courses;
- private final CoursePrerequisiteRepository prerequisites; private final GradeRepository grades;
+ private final StudentRepository students;
+ private final CourseRepository courses;
+ private final CoursePrerequisiteRepository prerequisites;
+ private final GradeRepository grades;
  public AcademicService(StudentRepository s,CourseRepository c,CoursePrerequisiteRepository p,GradeRepository g){
   students=s;courses=c;prerequisites=p;grades=g;
  }

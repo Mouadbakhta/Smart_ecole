@@ -1,0 +1,15 @@
+ma/ensa/academic/dto/CourseRequest.class
+ma/ensa/academic/dto/EligibilityResponse.class
+ma/ensa/academic/entity/Course.class
+ma/ensa/academic/entity/Grade.class
+ma/ensa/academic/repository/CoursePrerequisiteRepository.class
+ma/ensa/academic/repository/CourseRepository.class
+ma/ensa/academic/controller/AcademicController.class
+ma/ensa/academic/service/AcademicService.class
+ma/ensa/academic/dto/GradeRequest.class
+ma/ensa/academic/entity/CoursePrerequisite.class
+ma/ensa/academic/AcademicServiceApplication.class
+ma/ensa/academic/repository/StudentRepository.class
+ma/ensa/academic/dto/StudentRequest.class
+ma/ensa/academic/repository/GradeRepository.class
+ma/ensa/academic/entity/Student.class

@@ -1,0 +1,11 @@
+ma/ensa/registration/dto/RegistrationRequest.class
+ma/ensa/registration/dto/AcademicCourse.class
+ma/ensa/registration/dto/AcademicStudent.class
+ma/ensa/registration/config/RestClientConfig.class
+ma/ensa/registration/config/RestTemplateConfig.class
+ma/ensa/registration/repository/RegistrationRepository.class
+ma/ensa/registration/controller/RegistrationController.class
+ma/ensa/registration/dto/EligibilityResponse.class
+ma/ensa/registration/service/RegistrationService.class
+ma/ensa/registration/entity/Registration.class
+ma/ensa/registration/RegistrationServiceApplication.class

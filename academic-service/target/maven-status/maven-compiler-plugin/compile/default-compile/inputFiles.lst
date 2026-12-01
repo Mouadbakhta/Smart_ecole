@@ -1,0 +1,16 @@
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/AcademicServiceApplication.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/controller/AcademicController.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/dto/CourseRequest.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/dto/EligibilityResponse.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/dto/GradeRequest.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/dto/Requests.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/dto/StudentRequest.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/entity/Course.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/entity/CoursePrerequisite.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/entity/Grade.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/entity/Student.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/repository/CoursePrerequisiteRepository.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/repository/CourseRepository.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/repository/GradeRepository.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/repository/StudentRepository.java
+/home/mouad/Smart_ecole/academic-service/src/main/java/ma/ensa/academic/service/AcademicService.java

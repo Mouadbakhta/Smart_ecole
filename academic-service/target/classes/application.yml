@@ -1,0 +1,43 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: academic-service
+
+  datasource:
+    url: jdbc:postgresql://pg-aad1483-bakhtamouad1-2c92.a.aivencloud.com:20355/defaultdb?sslmode=require
+    username: avnadmin
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+    Hikari:
+      maximum-pool-size: 2
+      minimum-idle: 1
+      connection-timeout: 30000
+      idle-timeout: 600000
+
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: academic
+        format_sql: true
+    show-sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}

@@ -1,0 +1,11 @@
+/home/mouad/Smart_ecole/registration-service/src/main/java/ma/ensa/registration/RegistrationServiceApplication.java
+/home/mouad/Smart_ecole/registration-service/src/main/java/ma/ensa/registration/config/RestClientConfig.java
+/home/mouad/Smart_ecole/registration-service/src/main/java/ma/ensa/registration/config/RestTemplateConfig.java
+/home/mouad/Smart_ecole/registration-service/src/main/java/ma/ensa/registration/controller/RegistrationController.java
+/home/mouad/Smart_ecole/registration-service/src/main/java/ma/ensa/registration/dto/AcademicCourse.java
+/home/mouad/Smart_ecole/registration-service/src/main/java/ma/ensa/registration/dto/AcademicStudent.java
+/home/mouad/Smart_ecole/registration-service/src/main/java/ma/ensa/registration/dto/EligibilityResponse.java
+/home/mouad/Smart_ecole/registration-service/src/main/java/ma/ensa/registration/dto/RegistrationRequest.java
+/home/mouad/Smart_ecole/registration-service/src/main/java/ma/ensa/registration/entity/Registration.java
+/home/mouad/Smart_ecole/registration-service/src/main/java/ma/ensa/registration/repository/RegistrationRepository.java
+/home/mouad/Smart_ecole/registration-service/src/main/java/ma/ensa/registration/service/RegistrationService.java
