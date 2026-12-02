@@ -1,3 +1,89 @@
+
+server:
+  port: 8080
+
 spring:
   application:
     name: api_gateway
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+
+            # Academic Service
+            - id: academic-service
+              uri: lb://academic-service
+              predicates:
+                - Path=/api/academic/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: academicCircuitBreaker
+                    fallbackUri: forward:/fallback/academic
+
+
+            # Registration Service
+            - id: registration-service
+              uri: lb://registration-service
+              predicates:
+                - Path=/api/registrations/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: registrationCircuitBreaker
+                    fallbackUri: forward:/fallback/registration
+
+
+      # Gateway MVC HTTP client timeout settings
+      mvc:
+        http-client:
+          connect-timeout: 2s
+          read-timeout: 3s
+
+  # Eureka client
+  # (Eureka configuration is below)
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+  instance:
+    prefer-ip-address: true
+
+resilience4j:
+  circuitbreaker:
+    instances:
+
+      academicCircuitBreaker:
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+
+      registrationCircuitBreaker:
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+
+# Actuator monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,circuitbreakers,circuitbreakerevents
+
+  endpoint:
+    health:
+      show-details: always

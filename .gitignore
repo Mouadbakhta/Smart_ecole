@@ -1,1 +1,3 @@
 target/\n.idea/\n*.iml\n.env\n.DS_Store\n
+*/target/*
+*.class
