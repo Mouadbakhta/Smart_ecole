@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.*;
 
 import org.springframework.web.server.ResponseStatusException;
-
+import java.util.concurrent.CompletableFuture;
 import java.util.List;
 
 @Service
@@ -38,14 +38,17 @@ public class RegistrationService {
            "ALREADY_REGISTERED");
   }
 
-  EligibilityResponse e;
+  CompletableFuture<EligibilityResponse> e;
 
   try {
-   e = academic.getForObject(
+   e = CompletableFuture.supplyAsync(() ->
+           academic.getForObject(
            "http://academic-service/api/academic/students/{s}/eligibility/{c}",
            EligibilityResponse.class,
            r.studentId(),
            r.courseId()
+           )
+
    );
   }
   catch (RestClientException ex) {
@@ -74,13 +77,14 @@ public class RegistrationService {
           new Registration(student.id(), course.id()));
  }
 
- private AcademicStudent getStudent(Long id) {
+ private CompletableFuture<AcademicStudent> getStudent(Long id) {
   try {
-   return academic.getForObject(
-           "http://academic-service/api/academic/students/{id}",
-           AcademicStudent.class,
-           id
-   );
+   return CompletableFuture.supplyAsync(() -> {
+    return academic.getForObject(
+            "http://academic-service/api/academic/students/{id}",
+            AcademicStudent.class,
+            id);
+   });
   }
   catch (HttpClientErrorException.NotFound ex) {
    throw new ResponseStatusException(
@@ -92,13 +96,15 @@ public class RegistrationService {
   }
  }
 
- private AcademicCourse getCourse(Long id) {
+ private CompletableFuture<AcademicCourse> getCourse(Long id) {
   try {
+   return CompletableFuture.supplyAsync(() -> {
    return academic.getForObject(
            "http://academic-service/api/academic/courses/{id}",
            AcademicCourse.class,
            id
-   );
+   );}
+   ) ;
   }
   catch (HttpClientErrorException.NotFound ex) {
    throw new ResponseStatusException(
